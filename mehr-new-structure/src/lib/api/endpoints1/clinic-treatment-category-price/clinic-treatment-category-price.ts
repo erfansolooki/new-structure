@@ -21,28 +21,28 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  ClinicTreatmentCategoryPrice,
   ClinicTreatmentCategoryPriceControllerFindAllParams,
-  CreateMedicalSystemPriceDto,
-  MedicalSystemPrice,
-  MedicalSystemPriceResponseDto,
-  PaginatedMedicalSystemPriceResponseDto,
-  UpdateMedicalSystemPriceDto,
+  CreateClinicTreatmentCategoryPriceDto,
+  PaginatedClinicTreatmentCategoryPriceResponseDto,
+  Price,
+  UpdateClinicTreatmentCategoryPriceDto,
 } from '../../models1';
 
 import { apiInstance } from '../../../swaggerConfig/apiInstance';
 
 /**
- * @summary required permisson: create_medical_system_price
+ * @summary required permisson: create_clinic_treatment_category_price
  */
 export const clinicTreatmentCategoryPriceControllerCreate = (
-  createMedicalSystemPriceDto: CreateMedicalSystemPriceDto,
+  createClinicTreatmentCategoryPriceDto: CreateClinicTreatmentCategoryPriceDto,
   signal?: AbortSignal
 ) => {
-  return apiInstance<MedicalSystemPrice>({
+  return apiInstance<ClinicTreatmentCategoryPrice>({
     url: `/api/clinic-treatment-category-prices`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    data: createMedicalSystemPriceDto,
+    data: createClinicTreatmentCategoryPriceDto,
     signal,
   });
 };
@@ -54,13 +54,13 @@ export const getClinicTreatmentCategoryPriceControllerCreateMutationOptions = <
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerCreate>>,
     TError,
-    { data: CreateMedicalSystemPriceDto },
+    { data: CreateClinicTreatmentCategoryPriceDto },
     TContext
   >;
 }): UseMutationOptions<
   Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerCreate>>,
   TError,
-  { data: CreateMedicalSystemPriceDto },
+  { data: CreateClinicTreatmentCategoryPriceDto },
   TContext
 > => {
   const mutationKey = ['clinicTreatmentCategoryPriceControllerCreate'];
@@ -72,7 +72,7 @@ export const getClinicTreatmentCategoryPriceControllerCreateMutationOptions = <
 
   const mutationFn: MutationFunction<
     Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerCreate>>,
-    { data: CreateMedicalSystemPriceDto }
+    { data: CreateClinicTreatmentCategoryPriceDto }
   > = (props) => {
     const { data } = props ?? {};
 
@@ -85,11 +85,12 @@ export const getClinicTreatmentCategoryPriceControllerCreateMutationOptions = <
 export type ClinicTreatmentCategoryPriceControllerCreateMutationResult = NonNullable<
   Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerCreate>>
 >;
-export type ClinicTreatmentCategoryPriceControllerCreateMutationBody = CreateMedicalSystemPriceDto;
+export type ClinicTreatmentCategoryPriceControllerCreateMutationBody =
+  CreateClinicTreatmentCategoryPriceDto;
 export type ClinicTreatmentCategoryPriceControllerCreateMutationError = unknown;
 
 /**
- * @summary required permisson: create_medical_system_price
+ * @summary required permisson: create_clinic_treatment_category_price
  */
 export const useClinicTreatmentCategoryPriceControllerCreate = <
   TError = unknown,
@@ -99,7 +100,7 @@ export const useClinicTreatmentCategoryPriceControllerCreate = <
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerCreate>>,
       TError,
-      { data: CreateMedicalSystemPriceDto },
+      { data: CreateClinicTreatmentCategoryPriceDto },
       TContext
     >;
   },
@@ -107,7 +108,7 @@ export const useClinicTreatmentCategoryPriceControllerCreate = <
 ): UseMutationResult<
   Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerCreate>>,
   TError,
-  { data: CreateMedicalSystemPriceDto },
+  { data: CreateClinicTreatmentCategoryPriceDto },
   TContext
 > => {
   const mutationOptions = getClinicTreatmentCategoryPriceControllerCreateMutationOptions(options);
@@ -115,13 +116,13 @@ export const useClinicTreatmentCategoryPriceControllerCreate = <
   return useMutation(mutationOptions, queryClient);
 };
 /**
- * @summary required permisson: read_medical_system_price
+ * @summary required permisson: read_clinic_treatment_category_price
  */
 export const clinicTreatmentCategoryPriceControllerFindAll = (
   params?: ClinicTreatmentCategoryPriceControllerFindAllParams,
   signal?: AbortSignal
 ) => {
-  return apiInstance<PaginatedMedicalSystemPriceResponseDto>({
+  return apiInstance<PaginatedClinicTreatmentCategoryPriceResponseDto>({
     url: `/api/clinic-treatment-category-prices`,
     method: 'GET',
     params,
@@ -236,7 +237,7 @@ export function useClinicTreatmentCategoryPriceControllerFindAll<
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
- * @summary required permisson: read_medical_system_price
+ * @summary required permisson: read_clinic_treatment_category_price
  */
 
 export function useClinicTreatmentCategoryPriceControllerFindAll<
@@ -270,10 +271,10 @@ export function useClinicTreatmentCategoryPriceControllerFindAll<
 }
 
 /**
- * @summary required permisson: read_medical_system_price
+ * @summary required permisson: read_clinic_treatment_category_price
  */
 export const clinicTreatmentCategoryPriceControllerFindOne = (id: string, signal?: AbortSignal) => {
-  return apiInstance<MedicalSystemPriceResponseDto>({
+  return apiInstance<ClinicTreatmentCategoryPrice>({
     url: `/api/clinic-treatment-category-prices/${id}`,
     method: 'GET',
     signal,
@@ -385,7 +386,7 @@ export function useClinicTreatmentCategoryPriceControllerFindOne<
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
- * @summary required permisson: read_medical_system_price
+ * @summary required permisson: read_clinic_treatment_category_price
  */
 
 export function useClinicTreatmentCategoryPriceControllerFindOne<
@@ -416,17 +417,17 @@ export function useClinicTreatmentCategoryPriceControllerFindOne<
 }
 
 /**
- * @summary required permisson: update_medical_system_price
+ * @summary required permisson: update_clinic_treatment_category_price
  */
 export const clinicTreatmentCategoryPriceControllerUpdate = (
   id: string,
-  updateMedicalSystemPriceDto: UpdateMedicalSystemPriceDto
+  updateClinicTreatmentCategoryPriceDto: UpdateClinicTreatmentCategoryPriceDto
 ) => {
-  return apiInstance<void>({
+  return apiInstance<Price>({
     url: `/api/clinic-treatment-category-prices/${id}`,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    data: updateMedicalSystemPriceDto,
+    data: updateClinicTreatmentCategoryPriceDto,
   });
 };
 
@@ -437,13 +438,13 @@ export const getClinicTreatmentCategoryPriceControllerUpdateMutationOptions = <
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerUpdate>>,
     TError,
-    { id: string; data: UpdateMedicalSystemPriceDto },
+    { id: string; data: UpdateClinicTreatmentCategoryPriceDto },
     TContext
   >;
 }): UseMutationOptions<
   Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerUpdate>>,
   TError,
-  { id: string; data: UpdateMedicalSystemPriceDto },
+  { id: string; data: UpdateClinicTreatmentCategoryPriceDto },
   TContext
 > => {
   const mutationKey = ['clinicTreatmentCategoryPriceControllerUpdate'];
@@ -455,7 +456,7 @@ export const getClinicTreatmentCategoryPriceControllerUpdateMutationOptions = <
 
   const mutationFn: MutationFunction<
     Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerUpdate>>,
-    { id: string; data: UpdateMedicalSystemPriceDto }
+    { id: string; data: UpdateClinicTreatmentCategoryPriceDto }
   > = (props) => {
     const { id, data } = props ?? {};
 
@@ -468,11 +469,12 @@ export const getClinicTreatmentCategoryPriceControllerUpdateMutationOptions = <
 export type ClinicTreatmentCategoryPriceControllerUpdateMutationResult = NonNullable<
   Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerUpdate>>
 >;
-export type ClinicTreatmentCategoryPriceControllerUpdateMutationBody = UpdateMedicalSystemPriceDto;
+export type ClinicTreatmentCategoryPriceControllerUpdateMutationBody =
+  UpdateClinicTreatmentCategoryPriceDto;
 export type ClinicTreatmentCategoryPriceControllerUpdateMutationError = unknown;
 
 /**
- * @summary required permisson: update_medical_system_price
+ * @summary required permisson: update_clinic_treatment_category_price
  */
 export const useClinicTreatmentCategoryPriceControllerUpdate = <
   TError = unknown,
@@ -482,7 +484,7 @@ export const useClinicTreatmentCategoryPriceControllerUpdate = <
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerUpdate>>,
       TError,
-      { id: string; data: UpdateMedicalSystemPriceDto },
+      { id: string; data: UpdateClinicTreatmentCategoryPriceDto },
       TContext
     >;
   },
@@ -490,7 +492,7 @@ export const useClinicTreatmentCategoryPriceControllerUpdate = <
 ): UseMutationResult<
   Awaited<ReturnType<typeof clinicTreatmentCategoryPriceControllerUpdate>>,
   TError,
-  { id: string; data: UpdateMedicalSystemPriceDto },
+  { id: string; data: UpdateClinicTreatmentCategoryPriceDto },
   TContext
 > => {
   const mutationOptions = getClinicTreatmentCategoryPriceControllerUpdateMutationOptions(options);
@@ -498,7 +500,7 @@ export const useClinicTreatmentCategoryPriceControllerUpdate = <
   return useMutation(mutationOptions, queryClient);
 };
 /**
- * @summary required permisson: delete_medical_system_price
+ * @summary required permisson: delete_clinic_treatment_category_price
  */
 export const clinicTreatmentCategoryPriceControllerRemove = (id: string) => {
   return apiInstance<void>({
@@ -549,7 +551,7 @@ export type ClinicTreatmentCategoryPriceControllerRemoveMutationResult = NonNull
 export type ClinicTreatmentCategoryPriceControllerRemoveMutationError = unknown;
 
 /**
- * @summary required permisson: delete_medical_system_price
+ * @summary required permisson: delete_clinic_treatment_category_price
  */
 export const useClinicTreatmentCategoryPriceControllerRemove = <
   TError = unknown,

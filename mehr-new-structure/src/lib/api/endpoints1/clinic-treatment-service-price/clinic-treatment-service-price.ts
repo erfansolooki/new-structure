@@ -23,9 +23,10 @@ import type {
 import type {
   ClinicTreatmentServicePrice,
   ClinicTreatmentServicePriceControllerFindAllParams,
+  ClinicTreatmentServicePriceControllerFindOldVersionsParams,
   CreateClinicTreatmentServicePriceDto,
   MedicalSystemPriceResponseDto,
-  PaginatedMedicalSystemPriceResponseDto,
+  PaginatedClinicTreatmentServicePriceResponseDto,
   Price,
   UpdateClinicTreatmentServicePriceDto,
 } from '../../models1';
@@ -123,7 +124,7 @@ export const clinicTreatmentServicePriceControllerFindAll = (
   params?: ClinicTreatmentServicePriceControllerFindAllParams,
   signal?: AbortSignal
 ) => {
-  return apiInstance<PaginatedMedicalSystemPriceResponseDto>({
+  return apiInstance<PaginatedClinicTreatmentServicePriceResponseDto>({
     url: `/api/clinic-treatment-service-prices`,
     method: 'GET',
     params,
@@ -576,17 +577,25 @@ export const useClinicTreatmentServicePriceControllerRemove = <
  */
 export const clinicTreatmentServicePriceControllerFindOldVersions = (
   id: string,
+  params?: ClinicTreatmentServicePriceControllerFindOldVersionsParams,
   signal?: AbortSignal
 ) => {
   return apiInstance<MedicalSystemPriceResponseDto>({
     url: `/api/clinic-treatment-service-prices/${id}/old-versions`,
     method: 'GET',
+    params,
     signal,
   });
 };
 
-export const getClinicTreatmentServicePriceControllerFindOldVersionsQueryKey = (id?: string) => {
-  return [`/api/clinic-treatment-service-prices/${id}/old-versions`] as const;
+export const getClinicTreatmentServicePriceControllerFindOldVersionsQueryKey = (
+  id?: string,
+  params?: ClinicTreatmentServicePriceControllerFindOldVersionsParams
+) => {
+  return [
+    `/api/clinic-treatment-service-prices/${id}/old-versions`,
+    ...(params ? [params] : []),
+  ] as const;
 };
 
 export const getClinicTreatmentServicePriceControllerFindOldVersionsQueryOptions = <
@@ -594,6 +603,7 @@ export const getClinicTreatmentServicePriceControllerFindOldVersionsQueryOptions
   TError = unknown,
 >(
   id: string,
+  params?: ClinicTreatmentServicePriceControllerFindOldVersionsParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -607,11 +617,12 @@ export const getClinicTreatmentServicePriceControllerFindOldVersionsQueryOptions
   const { query: queryOptions } = options ?? {};
 
   const queryKey =
-    queryOptions?.queryKey ?? getClinicTreatmentServicePriceControllerFindOldVersionsQueryKey(id);
+    queryOptions?.queryKey ??
+    getClinicTreatmentServicePriceControllerFindOldVersionsQueryKey(id, params);
 
   const queryFn: QueryFunction<
     Awaited<ReturnType<typeof clinicTreatmentServicePriceControllerFindOldVersions>>
-  > = ({ signal }) => clinicTreatmentServicePriceControllerFindOldVersions(id, signal);
+  > = ({ signal }) => clinicTreatmentServicePriceControllerFindOldVersions(id, params, signal);
 
   return { queryKey, queryFn, enabled: !!id, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof clinicTreatmentServicePriceControllerFindOldVersions>>,
@@ -630,6 +641,7 @@ export function useClinicTreatmentServicePriceControllerFindOldVersions<
   TError = unknown,
 >(
   id: string,
+  params: undefined | ClinicTreatmentServicePriceControllerFindOldVersionsParams,
   options: {
     query: Partial<
       UseQueryOptions<
@@ -654,6 +666,7 @@ export function useClinicTreatmentServicePriceControllerFindOldVersions<
   TError = unknown,
 >(
   id: string,
+  params?: ClinicTreatmentServicePriceControllerFindOldVersionsParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -678,6 +691,7 @@ export function useClinicTreatmentServicePriceControllerFindOldVersions<
   TError = unknown,
 >(
   id: string,
+  params?: ClinicTreatmentServicePriceControllerFindOldVersionsParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -698,6 +712,7 @@ export function useClinicTreatmentServicePriceControllerFindOldVersions<
   TError = unknown,
 >(
   id: string,
+  params?: ClinicTreatmentServicePriceControllerFindOldVersionsParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -711,6 +726,7 @@ export function useClinicTreatmentServicePriceControllerFindOldVersions<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getClinicTreatmentServicePriceControllerFindOldVersionsQueryOptions(
     id,
+    params,
     options
   );
 

@@ -24,6 +24,7 @@ import type {
   CreateInsuranceTreatmentServicePriceDto,
   InsuranceTreatmentServicePrice,
   InsuranceTreatmentServicePriceControllerFindAllParams,
+  InsuranceTreatmentServicePriceControllerFindOldVersionsParams,
   MedicalSystemPriceResponseDto,
   PaginatedMedicalSystemPriceResponseDto,
   Price,
@@ -585,17 +586,25 @@ export const useInsuranceTreatmentServicePriceControllerRemove = <
  */
 export const insuranceTreatmentServicePriceControllerFindOldVersions = (
   id: string,
+  params?: InsuranceTreatmentServicePriceControllerFindOldVersionsParams,
   signal?: AbortSignal
 ) => {
   return apiInstance<MedicalSystemPriceResponseDto>({
     url: `/api/insurance-treatment-service-prices/${id}/old-versions`,
     method: 'GET',
+    params,
     signal,
   });
 };
 
-export const getInsuranceTreatmentServicePriceControllerFindOldVersionsQueryKey = (id?: string) => {
-  return [`/api/insurance-treatment-service-prices/${id}/old-versions`] as const;
+export const getInsuranceTreatmentServicePriceControllerFindOldVersionsQueryKey = (
+  id?: string,
+  params?: InsuranceTreatmentServicePriceControllerFindOldVersionsParams
+) => {
+  return [
+    `/api/insurance-treatment-service-prices/${id}/old-versions`,
+    ...(params ? [params] : []),
+  ] as const;
 };
 
 export const getInsuranceTreatmentServicePriceControllerFindOldVersionsQueryOptions = <
@@ -603,6 +612,7 @@ export const getInsuranceTreatmentServicePriceControllerFindOldVersionsQueryOpti
   TError = unknown,
 >(
   id: string,
+  params?: InsuranceTreatmentServicePriceControllerFindOldVersionsParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -617,11 +627,11 @@ export const getInsuranceTreatmentServicePriceControllerFindOldVersionsQueryOpti
 
   const queryKey =
     queryOptions?.queryKey ??
-    getInsuranceTreatmentServicePriceControllerFindOldVersionsQueryKey(id);
+    getInsuranceTreatmentServicePriceControllerFindOldVersionsQueryKey(id, params);
 
   const queryFn: QueryFunction<
     Awaited<ReturnType<typeof insuranceTreatmentServicePriceControllerFindOldVersions>>
-  > = ({ signal }) => insuranceTreatmentServicePriceControllerFindOldVersions(id, signal);
+  > = ({ signal }) => insuranceTreatmentServicePriceControllerFindOldVersions(id, params, signal);
 
   return { queryKey, queryFn, enabled: !!id, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof insuranceTreatmentServicePriceControllerFindOldVersions>>,
@@ -640,6 +650,7 @@ export function useInsuranceTreatmentServicePriceControllerFindOldVersions<
   TError = unknown,
 >(
   id: string,
+  params: undefined | InsuranceTreatmentServicePriceControllerFindOldVersionsParams,
   options: {
     query: Partial<
       UseQueryOptions<
@@ -664,6 +675,7 @@ export function useInsuranceTreatmentServicePriceControllerFindOldVersions<
   TError = unknown,
 >(
   id: string,
+  params?: InsuranceTreatmentServicePriceControllerFindOldVersionsParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -688,6 +700,7 @@ export function useInsuranceTreatmentServicePriceControllerFindOldVersions<
   TError = unknown,
 >(
   id: string,
+  params?: InsuranceTreatmentServicePriceControllerFindOldVersionsParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -708,6 +721,7 @@ export function useInsuranceTreatmentServicePriceControllerFindOldVersions<
   TError = unknown,
 >(
   id: string,
+  params?: InsuranceTreatmentServicePriceControllerFindOldVersionsParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -721,6 +735,7 @@ export function useInsuranceTreatmentServicePriceControllerFindOldVersions<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getInsuranceTreatmentServicePriceControllerFindOldVersionsQueryOptions(
     id,
+    params,
     options
   );
 
