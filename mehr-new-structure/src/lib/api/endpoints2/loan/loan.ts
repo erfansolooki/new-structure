@@ -23,6 +23,7 @@ import type {
 import type {
   ChangeLoanStatusDto,
   CompleteLoanDto,
+  CorrectLoanAmountDepositedIntoWallet,
   Loan,
   LoanControllerFindAllAdminParams,
   LoanControllerFindAllMineParams,
@@ -31,6 +32,7 @@ import type {
   RequestLoanDto,
   UpdateLoanByAdminDto,
   UpdateLoanRequest,
+  Wallet,
 } from '../../models2';
 
 import { apiInstance } from '../../../swaggerConfig/apiInstance';
@@ -721,6 +723,86 @@ export const useLoanControllerCompleteLoan = <TError = unknown, TContext = unkno
   TContext
 > => {
   const mutationOptions = getLoanControllerCompleteLoanMutationOptions(options);
+
+  return useMutation(mutationOptions, queryClient);
+};
+/**
+ * @summary required permisson: complete_loan
+ */
+export const loanControllerCorrectBalance = (
+  correctLoanAmountDepositedIntoWallet: CorrectLoanAmountDepositedIntoWallet,
+  signal?: AbortSignal
+) => {
+  return apiInstance<Wallet>({
+    url: `/api/loan/correct-amount-deposited-into-wallet`,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    data: correctLoanAmountDepositedIntoWallet,
+    signal,
+  });
+};
+
+export const getLoanControllerCorrectBalanceMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof loanControllerCorrectBalance>>,
+    TError,
+    { data: CorrectLoanAmountDepositedIntoWallet },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof loanControllerCorrectBalance>>,
+  TError,
+  { data: CorrectLoanAmountDepositedIntoWallet },
+  TContext
+> => {
+  const mutationKey = ['loanControllerCorrectBalance'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof loanControllerCorrectBalance>>,
+    { data: CorrectLoanAmountDepositedIntoWallet }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return loanControllerCorrectBalance(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type LoanControllerCorrectBalanceMutationResult = NonNullable<
+  Awaited<ReturnType<typeof loanControllerCorrectBalance>>
+>;
+export type LoanControllerCorrectBalanceMutationBody = CorrectLoanAmountDepositedIntoWallet;
+export type LoanControllerCorrectBalanceMutationError = unknown;
+
+/**
+ * @summary required permisson: complete_loan
+ */
+export const useLoanControllerCorrectBalance = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof loanControllerCorrectBalance>>,
+      TError,
+      { data: CorrectLoanAmountDepositedIntoWallet },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof loanControllerCorrectBalance>>,
+  TError,
+  { data: CorrectLoanAmountDepositedIntoWallet },
+  TContext
+> => {
+  const mutationOptions = getLoanControllerCorrectBalanceMutationOptions(options);
 
   return useMutation(mutationOptions, queryClient);
 };

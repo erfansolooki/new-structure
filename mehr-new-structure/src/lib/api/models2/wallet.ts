@@ -5,6 +5,4 @@
  * OpenAPI spec version: 2.0.0
  */
 
-export interface Wallet {
-  [key: string]: unknown;
-}
+export interface Wallet { [key: string]: unknown }
