@@ -4,9 +4,7 @@
  * clinic reservation system api
  * OpenAPI spec version: 2.0.0
  */
-import {
-  useQuery
-} from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
@@ -16,202 +14,482 @@ import type {
   QueryKey,
   UndefinedInitialDataOptions,
   UseQueryOptions,
-  UseQueryResult
+  UseQueryResult,
 } from '@tanstack/react-query';
 
 import type {
+  ReviewRequestsReportControllerReviewRequestsAuditParams,
   ReviewRequestsReportControllerReviewRequestsExcelParams,
   ReviewRequestsReportControllerReviewRequestsReport200,
   ReviewRequestsReportControllerReviewRequestsReportParams,
-  ReviewRequestsReportPaginatedResponse
+  ReviewRequestsReportPaginatedResponse,
 } from '../../models2';
 
 import { apiInstance } from '../../../swaggerConfig/apiInstance';
-
-
-
 
 /**
  * @summary required permisson: read_review_requests_report
  */
 export const reviewRequestsReportControllerReviewRequestsReport = (
-    params?: ReviewRequestsReportControllerReviewRequestsReportParams,
- signal?: AbortSignal
+  params?: ReviewRequestsReportControllerReviewRequestsReportParams,
+  signal?: AbortSignal
 ) => {
-      
-      
-      return apiInstance<ReviewRequestsReportControllerReviewRequestsReport200>(
-      {url: `/api/reports/admission/review-requests`, method: 'GET',
-        params, signal
-    },
-      );
-    }
-  
+  return apiInstance<ReviewRequestsReportControllerReviewRequestsReport200>({
+    url: `/api/reports/admission/review-requests`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
 
-
-
-export const getReviewRequestsReportControllerReviewRequestsReportQueryKey = (params?: ReviewRequestsReportControllerReviewRequestsReportParams,) => {
-    return [
-    `/api/reports/admission/review-requests`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getReviewRequestsReportControllerReviewRequestsReportQueryOptions = <TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError = ReviewRequestsReportPaginatedResponse>(params?: ReviewRequestsReportControllerReviewRequestsReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError, TData>>, }
+export const getReviewRequestsReportControllerReviewRequestsReportQueryKey = (
+  params?: ReviewRequestsReportControllerReviewRequestsReportParams
 ) => {
+  return [`/api/reports/admission/review-requests`, ...(params ? [params] : [])] as const;
+};
 
-const {query: queryOptions} = options ?? {};
+export const getReviewRequestsReportControllerReviewRequestsReportQueryOptions = <
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsReportParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getReviewRequestsReportControllerReviewRequestsReportQueryKey(params);
+  const queryKey =
+    queryOptions?.queryKey ?? getReviewRequestsReportControllerReviewRequestsReportQueryKey(params);
 
-  
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>
+  > = ({ signal }) => reviewRequestsReportControllerReviewRequestsReport(params, signal);
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>> = ({ signal }) => reviewRequestsReportControllerReviewRequestsReport(params, signal);
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
-      
+export type ReviewRequestsReportControllerReviewRequestsReportQueryResult = NonNullable<
+  Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>
+>;
+export type ReviewRequestsReportControllerReviewRequestsReportQueryError =
+  ReviewRequestsReportPaginatedResponse;
 
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type ReviewRequestsReportControllerReviewRequestsReportQueryResult = NonNullable<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>>
-export type ReviewRequestsReportControllerReviewRequestsReportQueryError = ReviewRequestsReportPaginatedResponse
-
-
-export function useReviewRequestsReportControllerReviewRequestsReport<TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError = ReviewRequestsReportPaginatedResponse>(
- params: undefined |  ReviewRequestsReportControllerReviewRequestsReportParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError, TData>> & Pick<
+export function useReviewRequestsReportControllerReviewRequestsReport<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params: undefined | ReviewRequestsReportControllerReviewRequestsReportParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
           TError,
           Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useReviewRequestsReportControllerReviewRequestsReport<TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError = ReviewRequestsReportPaginatedResponse>(
- params?: ReviewRequestsReportControllerReviewRequestsReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useReviewRequestsReportControllerReviewRequestsReport<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsReportParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
           TError,
           Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useReviewRequestsReportControllerReviewRequestsReport<TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError = ReviewRequestsReportPaginatedResponse>(
- params?: ReviewRequestsReportControllerReviewRequestsReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useReviewRequestsReportControllerReviewRequestsReport<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsReportParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
  * @summary required permisson: read_review_requests_report
  */
 
-export function useReviewRequestsReportControllerReviewRequestsReport<TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError = ReviewRequestsReportPaginatedResponse>(
- params?: ReviewRequestsReportControllerReviewRequestsReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useReviewRequestsReportControllerReviewRequestsReport<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsReportParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsReport>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getReviewRequestsReportControllerReviewRequestsReportQueryOptions(
+    params,
+    options
+  );
 
-  const queryOptions = getReviewRequestsReportControllerReviewRequestsReportQueryOptions(params,options)
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
+  query.queryKey = queryOptions.queryKey;
 
   return query;
 }
-
-
 
 /**
  * @summary required permisson: read_review_requests_report
  */
 export const reviewRequestsReportControllerReviewRequestsExcel = (
-    params?: ReviewRequestsReportControllerReviewRequestsExcelParams,
- signal?: AbortSignal
+  params?: ReviewRequestsReportControllerReviewRequestsExcelParams,
+  signal?: AbortSignal
 ) => {
-      
-      
-      return apiInstance<void>(
-      {url: `/api/reports/admission/review-requests/excel`, method: 'GET',
-        params, signal
-    },
-      );
-    }
-  
+  return apiInstance<void>({
+    url: `/api/reports/admission/review-requests/excel`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
 
-
-
-export const getReviewRequestsReportControllerReviewRequestsExcelQueryKey = (params?: ReviewRequestsReportControllerReviewRequestsExcelParams,) => {
-    return [
-    `/api/reports/admission/review-requests/excel`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getReviewRequestsReportControllerReviewRequestsExcelQueryOptions = <TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError = unknown>(params?: ReviewRequestsReportControllerReviewRequestsExcelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError, TData>>, }
+export const getReviewRequestsReportControllerReviewRequestsExcelQueryKey = (
+  params?: ReviewRequestsReportControllerReviewRequestsExcelParams
 ) => {
+  return [`/api/reports/admission/review-requests/excel`, ...(params ? [params] : [])] as const;
+};
 
-const {query: queryOptions} = options ?? {};
+export const getReviewRequestsReportControllerReviewRequestsExcelQueryOptions = <
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+  TError = unknown,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsExcelParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getReviewRequestsReportControllerReviewRequestsExcelQueryKey(params);
+  const queryKey =
+    queryOptions?.queryKey ?? getReviewRequestsReportControllerReviewRequestsExcelQueryKey(params);
 
-  
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>
+  > = ({ signal }) => reviewRequestsReportControllerReviewRequestsExcel(params, signal);
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>> = ({ signal }) => reviewRequestsReportControllerReviewRequestsExcel(params, signal);
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
-      
+export type ReviewRequestsReportControllerReviewRequestsExcelQueryResult = NonNullable<
+  Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>
+>;
+export type ReviewRequestsReportControllerReviewRequestsExcelQueryError = unknown;
 
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type ReviewRequestsReportControllerReviewRequestsExcelQueryResult = NonNullable<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>>
-export type ReviewRequestsReportControllerReviewRequestsExcelQueryError = unknown
-
-
-export function useReviewRequestsReportControllerReviewRequestsExcel<TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError = unknown>(
- params: undefined |  ReviewRequestsReportControllerReviewRequestsExcelParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError, TData>> & Pick<
+export function useReviewRequestsReportControllerReviewRequestsExcel<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+  TError = unknown,
+>(
+  params: undefined | ReviewRequestsReportControllerReviewRequestsExcelParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
           TError,
           Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useReviewRequestsReportControllerReviewRequestsExcel<TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError = unknown>(
- params?: ReviewRequestsReportControllerReviewRequestsExcelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useReviewRequestsReportControllerReviewRequestsExcel<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+  TError = unknown,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsExcelParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
           TError,
           Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useReviewRequestsReportControllerReviewRequestsExcel<TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError = unknown>(
- params?: ReviewRequestsReportControllerReviewRequestsExcelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useReviewRequestsReportControllerReviewRequestsExcel<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+  TError = unknown,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsExcelParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
  * @summary required permisson: read_review_requests_report
  */
 
-export function useReviewRequestsReportControllerReviewRequestsExcel<TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError = unknown>(
- params?: ReviewRequestsReportControllerReviewRequestsExcelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useReviewRequestsReportControllerReviewRequestsExcel<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+  TError = unknown,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsExcelParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsExcel>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getReviewRequestsReportControllerReviewRequestsExcelQueryOptions(
+    params,
+    options
+  );
 
-  const queryOptions = getReviewRequestsReportControllerReviewRequestsExcelQueryOptions(params,options)
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
+  query.queryKey = queryOptions.queryKey;
 
   return query;
 }
 
+/**
+ * @summary required permisson: read_review_requests_report
+ */
+export const reviewRequestsReportControllerReviewRequestsAudit = (
+  params?: ReviewRequestsReportControllerReviewRequestsAuditParams,
+  signal?: AbortSignal
+) => {
+  return apiInstance<void>({
+    url: `/api/reports/admission/review-requests/audit`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
 
+export const getReviewRequestsReportControllerReviewRequestsAuditQueryKey = (
+  params?: ReviewRequestsReportControllerReviewRequestsAuditParams
+) => {
+  return [`/api/reports/admission/review-requests/audit`, ...(params ? [params] : [])] as const;
+};
 
+export const getReviewRequestsReportControllerReviewRequestsAuditQueryOptions = <
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getReviewRequestsReportControllerReviewRequestsAuditQueryKey(params);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>
+  > = ({ signal }) => reviewRequestsReportControllerReviewRequestsAudit(params, signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type ReviewRequestsReportControllerReviewRequestsAuditQueryResult = NonNullable<
+  Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>
+>;
+export type ReviewRequestsReportControllerReviewRequestsAuditQueryError =
+  ReviewRequestsReportPaginatedResponse;
+
+export function useReviewRequestsReportControllerReviewRequestsAudit<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params: undefined | ReviewRequestsReportControllerReviewRequestsAuditParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+          TError,
+          Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useReviewRequestsReportControllerReviewRequestsAudit<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+          TError,
+          Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useReviewRequestsReportControllerReviewRequestsAudit<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary required permisson: read_review_requests_report
+ */
+
+export function useReviewRequestsReportControllerReviewRequestsAudit<
+  TData = Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+  TError = ReviewRequestsReportPaginatedResponse,
+>(
+  params?: ReviewRequestsReportControllerReviewRequestsAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof reviewRequestsReportControllerReviewRequestsAudit>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getReviewRequestsReportControllerReviewRequestsAuditQueryOptions(
+    params,
+    options
+  );
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  query.queryKey = queryOptions.queryKey;
+
+  return query;
+}

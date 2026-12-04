@@ -4,9 +4,7 @@
  * clinic reservation system api
  * OpenAPI spec version: 2.0.0
  */
-import {
-  useQuery
-} from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
@@ -16,202 +14,485 @@ import type {
   QueryKey,
   UndefinedInitialDataOptions,
   UseQueryOptions,
-  UseQueryResult
+  UseQueryResult,
 } from '@tanstack/react-query';
 
 import type {
+  SpecialDiscountReportControllerSpecialDiscountAuditParams,
   SpecialDiscountReportControllerSpecialDiscountExcelParams,
   SpecialDiscountReportControllerSpecialDiscountReport200,
   SpecialDiscountReportControllerSpecialDiscountReportParams,
-  SpecialDiscountReportPaginatedResponse
+  SpecialDiscountReportPaginatedResponse,
 } from '../../models2';
 
 import { apiInstance } from '../../../swaggerConfig/apiInstance';
-
-
-
 
 /**
  * @summary required permisson: read_special_discount_report
  */
 export const specialDiscountReportControllerSpecialDiscountReport = (
-    params?: SpecialDiscountReportControllerSpecialDiscountReportParams,
- signal?: AbortSignal
+  params?: SpecialDiscountReportControllerSpecialDiscountReportParams,
+  signal?: AbortSignal
 ) => {
-      
-      
-      return apiInstance<SpecialDiscountReportControllerSpecialDiscountReport200>(
-      {url: `/api/reports/financial/special-discounts`, method: 'GET',
-        params, signal
-    },
-      );
-    }
-  
+  return apiInstance<SpecialDiscountReportControllerSpecialDiscountReport200>({
+    url: `/api/reports/financial/special-discounts`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
 
-
-
-export const getSpecialDiscountReportControllerSpecialDiscountReportQueryKey = (params?: SpecialDiscountReportControllerSpecialDiscountReportParams,) => {
-    return [
-    `/api/reports/financial/special-discounts`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getSpecialDiscountReportControllerSpecialDiscountReportQueryOptions = <TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError = SpecialDiscountReportPaginatedResponse>(params?: SpecialDiscountReportControllerSpecialDiscountReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError, TData>>, }
+export const getSpecialDiscountReportControllerSpecialDiscountReportQueryKey = (
+  params?: SpecialDiscountReportControllerSpecialDiscountReportParams
 ) => {
+  return [`/api/reports/financial/special-discounts`, ...(params ? [params] : [])] as const;
+};
 
-const {query: queryOptions} = options ?? {};
+export const getSpecialDiscountReportControllerSpecialDiscountReportQueryOptions = <
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountReportParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getSpecialDiscountReportControllerSpecialDiscountReportQueryKey(params);
+  const queryKey =
+    queryOptions?.queryKey ??
+    getSpecialDiscountReportControllerSpecialDiscountReportQueryKey(params);
 
-  
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>
+  > = ({ signal }) => specialDiscountReportControllerSpecialDiscountReport(params, signal);
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>> = ({ signal }) => specialDiscountReportControllerSpecialDiscountReport(params, signal);
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
-      
+export type SpecialDiscountReportControllerSpecialDiscountReportQueryResult = NonNullable<
+  Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>
+>;
+export type SpecialDiscountReportControllerSpecialDiscountReportQueryError =
+  SpecialDiscountReportPaginatedResponse;
 
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type SpecialDiscountReportControllerSpecialDiscountReportQueryResult = NonNullable<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>>
-export type SpecialDiscountReportControllerSpecialDiscountReportQueryError = SpecialDiscountReportPaginatedResponse
-
-
-export function useSpecialDiscountReportControllerSpecialDiscountReport<TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError = SpecialDiscountReportPaginatedResponse>(
- params: undefined |  SpecialDiscountReportControllerSpecialDiscountReportParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError, TData>> & Pick<
+export function useSpecialDiscountReportControllerSpecialDiscountReport<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params: undefined | SpecialDiscountReportControllerSpecialDiscountReportParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
           TError,
           Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSpecialDiscountReportControllerSpecialDiscountReport<TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError = SpecialDiscountReportPaginatedResponse>(
- params?: SpecialDiscountReportControllerSpecialDiscountReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useSpecialDiscountReportControllerSpecialDiscountReport<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountReportParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
           TError,
           Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSpecialDiscountReportControllerSpecialDiscountReport<TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError = SpecialDiscountReportPaginatedResponse>(
- params?: SpecialDiscountReportControllerSpecialDiscountReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useSpecialDiscountReportControllerSpecialDiscountReport<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountReportParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
  * @summary required permisson: read_special_discount_report
  */
 
-export function useSpecialDiscountReportControllerSpecialDiscountReport<TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError = SpecialDiscountReportPaginatedResponse>(
- params?: SpecialDiscountReportControllerSpecialDiscountReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useSpecialDiscountReportControllerSpecialDiscountReport<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountReportParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountReport>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getSpecialDiscountReportControllerSpecialDiscountReportQueryOptions(
+    params,
+    options
+  );
 
-  const queryOptions = getSpecialDiscountReportControllerSpecialDiscountReportQueryOptions(params,options)
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
+  query.queryKey = queryOptions.queryKey;
 
   return query;
 }
-
-
 
 /**
  * @summary required permisson: read_special_discount_report
  */
 export const specialDiscountReportControllerSpecialDiscountExcel = (
-    params?: SpecialDiscountReportControllerSpecialDiscountExcelParams,
- signal?: AbortSignal
+  params?: SpecialDiscountReportControllerSpecialDiscountExcelParams,
+  signal?: AbortSignal
 ) => {
-      
-      
-      return apiInstance<void>(
-      {url: `/api/reports/financial/special-discounts/excel`, method: 'GET',
-        params, signal
-    },
-      );
-    }
-  
+  return apiInstance<void>({
+    url: `/api/reports/financial/special-discounts/excel`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
 
-
-
-export const getSpecialDiscountReportControllerSpecialDiscountExcelQueryKey = (params?: SpecialDiscountReportControllerSpecialDiscountExcelParams,) => {
-    return [
-    `/api/reports/financial/special-discounts/excel`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getSpecialDiscountReportControllerSpecialDiscountExcelQueryOptions = <TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError = unknown>(params?: SpecialDiscountReportControllerSpecialDiscountExcelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError, TData>>, }
+export const getSpecialDiscountReportControllerSpecialDiscountExcelQueryKey = (
+  params?: SpecialDiscountReportControllerSpecialDiscountExcelParams
 ) => {
+  return [`/api/reports/financial/special-discounts/excel`, ...(params ? [params] : [])] as const;
+};
 
-const {query: queryOptions} = options ?? {};
+export const getSpecialDiscountReportControllerSpecialDiscountExcelQueryOptions = <
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+  TError = unknown,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountExcelParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getSpecialDiscountReportControllerSpecialDiscountExcelQueryKey(params);
+  const queryKey =
+    queryOptions?.queryKey ??
+    getSpecialDiscountReportControllerSpecialDiscountExcelQueryKey(params);
 
-  
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>
+  > = ({ signal }) => specialDiscountReportControllerSpecialDiscountExcel(params, signal);
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>> = ({ signal }) => specialDiscountReportControllerSpecialDiscountExcel(params, signal);
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
 
-      
+export type SpecialDiscountReportControllerSpecialDiscountExcelQueryResult = NonNullable<
+  Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>
+>;
+export type SpecialDiscountReportControllerSpecialDiscountExcelQueryError = unknown;
 
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type SpecialDiscountReportControllerSpecialDiscountExcelQueryResult = NonNullable<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>>
-export type SpecialDiscountReportControllerSpecialDiscountExcelQueryError = unknown
-
-
-export function useSpecialDiscountReportControllerSpecialDiscountExcel<TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError = unknown>(
- params: undefined |  SpecialDiscountReportControllerSpecialDiscountExcelParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError, TData>> & Pick<
+export function useSpecialDiscountReportControllerSpecialDiscountExcel<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+  TError = unknown,
+>(
+  params: undefined | SpecialDiscountReportControllerSpecialDiscountExcelParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
           TError,
           Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSpecialDiscountReportControllerSpecialDiscountExcel<TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError = unknown>(
- params?: SpecialDiscountReportControllerSpecialDiscountExcelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError, TData>> & Pick<
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useSpecialDiscountReportControllerSpecialDiscountExcel<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+  TError = unknown,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountExcelParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
           TError,
           Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSpecialDiscountReportControllerSpecialDiscountExcel<TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError = unknown>(
- params?: SpecialDiscountReportControllerSpecialDiscountExcelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useSpecialDiscountReportControllerSpecialDiscountExcel<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+  TError = unknown,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountExcelParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /**
  * @summary required permisson: read_special_discount_report
  */
 
-export function useSpecialDiscountReportControllerSpecialDiscountExcel<TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError = unknown>(
- params?: SpecialDiscountReportControllerSpecialDiscountExcelParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export function useSpecialDiscountReportControllerSpecialDiscountExcel<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+  TError = unknown,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountExcelParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountExcel>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getSpecialDiscountReportControllerSpecialDiscountExcelQueryOptions(
+    params,
+    options
+  );
 
-  const queryOptions = getSpecialDiscountReportControllerSpecialDiscountExcelQueryOptions(params,options)
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
+  query.queryKey = queryOptions.queryKey;
 
   return query;
 }
 
+/**
+ * @summary required permisson: read_special_discount_report
+ */
+export const specialDiscountReportControllerSpecialDiscountAudit = (
+  params?: SpecialDiscountReportControllerSpecialDiscountAuditParams,
+  signal?: AbortSignal
+) => {
+  return apiInstance<void>({
+    url: `/api/reports/financial/special-discounts/audit`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
 
+export const getSpecialDiscountReportControllerSpecialDiscountAuditQueryKey = (
+  params?: SpecialDiscountReportControllerSpecialDiscountAuditParams
+) => {
+  return [`/api/reports/financial/special-discounts/audit`, ...(params ? [params] : [])] as const;
+};
 
+export const getSpecialDiscountReportControllerSpecialDiscountAuditQueryOptions = <
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ??
+    getSpecialDiscountReportControllerSpecialDiscountAuditQueryKey(params);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>
+  > = ({ signal }) => specialDiscountReportControllerSpecialDiscountAudit(params, signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type SpecialDiscountReportControllerSpecialDiscountAuditQueryResult = NonNullable<
+  Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>
+>;
+export type SpecialDiscountReportControllerSpecialDiscountAuditQueryError =
+  SpecialDiscountReportPaginatedResponse;
+
+export function useSpecialDiscountReportControllerSpecialDiscountAudit<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params: undefined | SpecialDiscountReportControllerSpecialDiscountAuditParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+          TError,
+          Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useSpecialDiscountReportControllerSpecialDiscountAudit<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+          TError,
+          Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useSpecialDiscountReportControllerSpecialDiscountAudit<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary required permisson: read_special_discount_report
+ */
+
+export function useSpecialDiscountReportControllerSpecialDiscountAudit<
+  TData = Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+  TError = SpecialDiscountReportPaginatedResponse,
+>(
+  params?: SpecialDiscountReportControllerSpecialDiscountAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof specialDiscountReportControllerSpecialDiscountAudit>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getSpecialDiscountReportControllerSpecialDiscountAuditQueryOptions(
+    params,
+    options
+  );
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  query.queryKey = queryOptions.queryKey;
+
+  return query;
+}

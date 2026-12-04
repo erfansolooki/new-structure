@@ -18,6 +18,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AppointmentsReportControllerAppointmentsAuditParams,
   AppointmentsReportControllerAppointmentsExcelParams,
   AppointmentsReportControllerAppointmentsReport200,
   AppointmentsReportControllerAppointmentsReportParams,
@@ -324,6 +325,162 @@ export function useAppointmentsReportControllerAppointmentsExcel<
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getAppointmentsReportControllerAppointmentsExcelQueryOptions(
+    params,
+    options
+  );
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  query.queryKey = queryOptions.queryKey;
+
+  return query;
+}
+
+/**
+ * @summary required permisson: read_appointments_report
+ */
+export const appointmentsReportControllerAppointmentsAudit = (
+  params?: AppointmentsReportControllerAppointmentsAuditParams,
+  signal?: AbortSignal
+) => {
+  return apiInstance<void>({
+    url: `/api/reports/admission/appointments/audit`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
+
+export const getAppointmentsReportControllerAppointmentsAuditQueryKey = (
+  params?: AppointmentsReportControllerAppointmentsAuditParams
+) => {
+  return [`/api/reports/admission/appointments/audit`, ...(params ? [params] : [])] as const;
+};
+
+export const getAppointmentsReportControllerAppointmentsAuditQueryOptions = <
+  TData = Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+  TError = AppointmentsReportPaginatedResponse,
+>(
+  params?: AppointmentsReportControllerAppointmentsAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getAppointmentsReportControllerAppointmentsAuditQueryKey(params);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>
+  > = ({ signal }) => appointmentsReportControllerAppointmentsAudit(params, signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type AppointmentsReportControllerAppointmentsAuditQueryResult = NonNullable<
+  Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>
+>;
+export type AppointmentsReportControllerAppointmentsAuditQueryError =
+  AppointmentsReportPaginatedResponse;
+
+export function useAppointmentsReportControllerAppointmentsAudit<
+  TData = Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+  TError = AppointmentsReportPaginatedResponse,
+>(
+  params: undefined | AppointmentsReportControllerAppointmentsAuditParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+          TError,
+          Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useAppointmentsReportControllerAppointmentsAudit<
+  TData = Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+  TError = AppointmentsReportPaginatedResponse,
+>(
+  params?: AppointmentsReportControllerAppointmentsAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+          TError,
+          Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useAppointmentsReportControllerAppointmentsAudit<
+  TData = Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+  TError = AppointmentsReportPaginatedResponse,
+>(
+  params?: AppointmentsReportControllerAppointmentsAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary required permisson: read_appointments_report
+ */
+
+export function useAppointmentsReportControllerAppointmentsAudit<
+  TData = Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+  TError = AppointmentsReportPaginatedResponse,
+>(
+  params?: AppointmentsReportControllerAppointmentsAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof appointmentsReportControllerAppointmentsAudit>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getAppointmentsReportControllerAppointmentsAuditQueryOptions(
     params,
     options
   );

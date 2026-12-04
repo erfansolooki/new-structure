@@ -18,6 +18,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  WalletTransactionReportControllerWalletTransactionAuditParams,
   WalletTransactionReportControllerWalletTransactionExcelParams,
   WalletTransactionReportControllerWalletTransactionReport200,
   WalletTransactionReportControllerWalletTransactionReportParams,
@@ -326,6 +327,163 @@ export function useWalletTransactionReportControllerWalletTransactionExcel<
   queryClient?: QueryClient
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getWalletTransactionReportControllerWalletTransactionExcelQueryOptions(
+    params,
+    options
+  );
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  query.queryKey = queryOptions.queryKey;
+
+  return query;
+}
+
+/**
+ * @summary required permisson: read_wallet_transaction_report
+ */
+export const walletTransactionReportControllerWalletTransactionAudit = (
+  params?: WalletTransactionReportControllerWalletTransactionAuditParams,
+  signal?: AbortSignal
+) => {
+  return apiInstance<void>({
+    url: `/api/reports/financial/wallet-transactions/audit`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
+
+export const getWalletTransactionReportControllerWalletTransactionAuditQueryKey = (
+  params?: WalletTransactionReportControllerWalletTransactionAuditParams
+) => {
+  return [`/api/reports/financial/wallet-transactions/audit`, ...(params ? [params] : [])] as const;
+};
+
+export const getWalletTransactionReportControllerWalletTransactionAuditQueryOptions = <
+  TData = Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+  TError = WalletTransactionReportPaginatedResponse,
+>(
+  params?: WalletTransactionReportControllerWalletTransactionAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ??
+    getWalletTransactionReportControllerWalletTransactionAuditQueryKey(params);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>
+  > = ({ signal }) => walletTransactionReportControllerWalletTransactionAudit(params, signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type WalletTransactionReportControllerWalletTransactionAuditQueryResult = NonNullable<
+  Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>
+>;
+export type WalletTransactionReportControllerWalletTransactionAuditQueryError =
+  WalletTransactionReportPaginatedResponse;
+
+export function useWalletTransactionReportControllerWalletTransactionAudit<
+  TData = Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+  TError = WalletTransactionReportPaginatedResponse,
+>(
+  params: undefined | WalletTransactionReportControllerWalletTransactionAuditParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+          TError,
+          Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useWalletTransactionReportControllerWalletTransactionAudit<
+  TData = Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+  TError = WalletTransactionReportPaginatedResponse,
+>(
+  params?: WalletTransactionReportControllerWalletTransactionAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+          TError,
+          Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useWalletTransactionReportControllerWalletTransactionAudit<
+  TData = Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+  TError = WalletTransactionReportPaginatedResponse,
+>(
+  params?: WalletTransactionReportControllerWalletTransactionAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary required permisson: read_wallet_transaction_report
+ */
+
+export function useWalletTransactionReportControllerWalletTransactionAudit<
+  TData = Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+  TError = WalletTransactionReportPaginatedResponse,
+>(
+  params?: WalletTransactionReportControllerWalletTransactionAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof walletTransactionReportControllerWalletTransactionAudit>>,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getWalletTransactionReportControllerWalletTransactionAuditQueryOptions(
     params,
     options
   );

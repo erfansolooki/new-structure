@@ -19,6 +19,7 @@ import type {
 
 import type {
   RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlans200,
+  RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditParams,
   RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansExcelParams,
   RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansParams,
   RegisteredTreatmentPlanReportPaginatedResponse,
@@ -384,6 +385,199 @@ export function useRegisteredTreatmentPlanReportControllerRegisteredTreatmentPla
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions =
     getRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansExcelQueryOptions(
+      params,
+      options
+    );
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  query.queryKey = queryOptions.queryKey;
+
+  return query;
+}
+
+/**
+ * @summary required permisson: read_registered_treatment_report
+ */
+export const registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit = (
+  params?: RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditParams,
+  signal?: AbortSignal
+) => {
+  return apiInstance<void>({
+    url: `/api/reports/financial/registered-treatment-plans/audit`,
+    method: 'GET',
+    params,
+    signal,
+  });
+};
+
+export const getRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditQueryKey = (
+  params?: RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditParams
+) => {
+  return [
+    `/api/reports/financial/registered-treatment-plans/audit`,
+    ...(params ? [params] : []),
+  ] as const;
+};
+
+export const getRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditQueryOptions = <
+  TData = Awaited<
+    ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+  >,
+  TError = RegisteredTreatmentPlanReportPaginatedResponse,
+>(
+  params?: RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+        >,
+        TError,
+        TData
+      >
+    >;
+  }
+) => {
+  const { query: queryOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ??
+    getRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditQueryKey(params);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>>
+  > = ({ signal }) =>
+    registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit(params, signal);
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<
+      ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+    >,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditQueryResult =
+  NonNullable<
+    Awaited<ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>>
+  >;
+export type RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditQueryError =
+  RegisteredTreatmentPlanReportPaginatedResponse;
+
+export function useRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit<
+  TData = Awaited<
+    ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+  >,
+  TError = RegisteredTreatmentPlanReportPaginatedResponse,
+>(
+  params: undefined | RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+        >,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<
+            ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+          >,
+          TError,
+          Awaited<
+            ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+          >
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit<
+  TData = Awaited<
+    ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+  >,
+  TError = RegisteredTreatmentPlanReportPaginatedResponse,
+>(
+  params?: RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+        >,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+          >,
+          TError,
+          Awaited<
+            ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+          >
+        >,
+        'initialData'
+      >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit<
+  TData = Awaited<
+    ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+  >,
+  TError = RegisteredTreatmentPlanReportPaginatedResponse,
+>(
+  params?: RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+        >,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary required permisson: read_registered_treatment_report
+ */
+
+export function useRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit<
+  TData = Awaited<
+    ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+  >,
+  TError = RegisteredTreatmentPlanReportPaginatedResponse,
+>(
+  params?: RegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<typeof registeredTreatmentPlanReportControllerRegisteredTreatmentPlansAudit>
+        >,
+        TError,
+        TData
+      >
+    >;
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions =
+    getRegisteredTreatmentPlanReportControllerRegisteredTreatmentPlansAuditQueryOptions(
       params,
       options
     );
