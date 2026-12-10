@@ -21,6 +21,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  BulkCreateDoctorTreatmentPlanDto,
   CreateDoctorTreatmentPlanDto,
   DoctorTreatmentPlan,
   DoctorTreatmentPlanControllerBulkImport201,
@@ -270,6 +271,86 @@ export function useDoctorTreatmentPlanControllerFindAll<
   return query;
 }
 
+/**
+ * @summary required permisson: create_doctor_treatment_plan
+ */
+export const doctorTreatmentPlanControllerBulkCreate = (
+  bulkCreateDoctorTreatmentPlanDto: BulkCreateDoctorTreatmentPlanDto,
+  signal?: AbortSignal
+) => {
+  return apiInstance<DoctorTreatmentPlan[] | DoctorTreatmentPlan[]>({
+    url: `/api/doctor-treatment-plans/bulk-create`,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    data: bulkCreateDoctorTreatmentPlanDto,
+    signal,
+  });
+};
+
+export const getDoctorTreatmentPlanControllerBulkCreateMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof doctorTreatmentPlanControllerBulkCreate>>,
+    TError,
+    { data: BulkCreateDoctorTreatmentPlanDto },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerBulkCreate>>,
+  TError,
+  { data: BulkCreateDoctorTreatmentPlanDto },
+  TContext
+> => {
+  const mutationKey = ['doctorTreatmentPlanControllerBulkCreate'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof doctorTreatmentPlanControllerBulkCreate>>,
+    { data: BulkCreateDoctorTreatmentPlanDto }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return doctorTreatmentPlanControllerBulkCreate(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DoctorTreatmentPlanControllerBulkCreateMutationResult = NonNullable<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerBulkCreate>>
+>;
+export type DoctorTreatmentPlanControllerBulkCreateMutationBody = BulkCreateDoctorTreatmentPlanDto;
+export type DoctorTreatmentPlanControllerBulkCreateMutationError = unknown;
+
+/**
+ * @summary required permisson: create_doctor_treatment_plan
+ */
+export const useDoctorTreatmentPlanControllerBulkCreate = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof doctorTreatmentPlanControllerBulkCreate>>,
+      TError,
+      { data: BulkCreateDoctorTreatmentPlanDto },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerBulkCreate>>,
+  TError,
+  { data: BulkCreateDoctorTreatmentPlanDto },
+  TContext
+> => {
+  const mutationOptions = getDoctorTreatmentPlanControllerBulkCreateMutationOptions(options);
+
+  return useMutation(mutationOptions, queryClient);
+};
 /**
  * @summary required permisson: create_doctor_treatment_plan
  */
@@ -1037,6 +1118,154 @@ export const useDoctorTreatmentPlanControllerRemove = <TError = unknown, TContex
   TContext
 > => {
   const mutationOptions = getDoctorTreatmentPlanControllerRemoveMutationOptions(options);
+
+  return useMutation(mutationOptions, queryClient);
+};
+/**
+ * @summary required permisson: update_doctor_treatment_plan
+ */
+export const doctorTreatmentPlanControllerActivate = (id: string) => {
+  return apiInstance<DoctorTreatmentPlan>({
+    url: `/api/doctor-treatment-plans/${id}/activate`,
+    method: 'PATCH',
+  });
+};
+
+export const getDoctorTreatmentPlanControllerActivateMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof doctorTreatmentPlanControllerActivate>>,
+    TError,
+    { id: string },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerActivate>>,
+  TError,
+  { id: string },
+  TContext
+> => {
+  const mutationKey = ['doctorTreatmentPlanControllerActivate'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof doctorTreatmentPlanControllerActivate>>,
+    { id: string }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return doctorTreatmentPlanControllerActivate(id);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DoctorTreatmentPlanControllerActivateMutationResult = NonNullable<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerActivate>>
+>;
+
+export type DoctorTreatmentPlanControllerActivateMutationError = unknown;
+
+/**
+ * @summary required permisson: update_doctor_treatment_plan
+ */
+export const useDoctorTreatmentPlanControllerActivate = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof doctorTreatmentPlanControllerActivate>>,
+      TError,
+      { id: string },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerActivate>>,
+  TError,
+  { id: string },
+  TContext
+> => {
+  const mutationOptions = getDoctorTreatmentPlanControllerActivateMutationOptions(options);
+
+  return useMutation(mutationOptions, queryClient);
+};
+/**
+ * @summary required permisson: update_doctor_treatment_plan
+ */
+export const doctorTreatmentPlanControllerDeactivate = (id: string) => {
+  return apiInstance<DoctorTreatmentPlan>({
+    url: `/api/doctor-treatment-plans/${id}/deactivate`,
+    method: 'PATCH',
+  });
+};
+
+export const getDoctorTreatmentPlanControllerDeactivateMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof doctorTreatmentPlanControllerDeactivate>>,
+    TError,
+    { id: string },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerDeactivate>>,
+  TError,
+  { id: string },
+  TContext
+> => {
+  const mutationKey = ['doctorTreatmentPlanControllerDeactivate'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof doctorTreatmentPlanControllerDeactivate>>,
+    { id: string }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return doctorTreatmentPlanControllerDeactivate(id);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DoctorTreatmentPlanControllerDeactivateMutationResult = NonNullable<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerDeactivate>>
+>;
+
+export type DoctorTreatmentPlanControllerDeactivateMutationError = unknown;
+
+/**
+ * @summary required permisson: update_doctor_treatment_plan
+ */
+export const useDoctorTreatmentPlanControllerDeactivate = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof doctorTreatmentPlanControllerDeactivate>>,
+      TError,
+      { id: string },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof doctorTreatmentPlanControllerDeactivate>>,
+  TError,
+  { id: string },
+  TContext
+> => {
+  const mutationOptions = getDoctorTreatmentPlanControllerDeactivateMutationOptions(options);
 
   return useMutation(mutationOptions, queryClient);
 };
