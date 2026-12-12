@@ -30,6 +30,7 @@ import type {
   MiscellaneousExpenseControllerFindDebtOfPatientParams,
   MiscellaneousExpenseControllerFindMineParams,
   PayMultipleMiscellaneousExpenseDto,
+  UpdateMiscellaneousExpenseDto,
 } from '../../models1';
 
 import { apiInstance } from '../../../swaggerConfig/apiInstance';
@@ -875,6 +876,85 @@ export function useMiscellaneousExpenseControllerFindOne<
   return query;
 }
 
+/**
+ * @summary required permisson: update_miscellaneous_expense
+ */
+export const miscellaneousExpenseControllerUpdate = (
+  id: string,
+  updateMiscellaneousExpenseDto: UpdateMiscellaneousExpenseDto
+) => {
+  return apiInstance<void>({
+    url: `/api/miscellaneous-expenses/${id}`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: updateMiscellaneousExpenseDto,
+  });
+};
+
+export const getMiscellaneousExpenseControllerUpdateMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof miscellaneousExpenseControllerUpdate>>,
+    TError,
+    { id: string; data: UpdateMiscellaneousExpenseDto },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof miscellaneousExpenseControllerUpdate>>,
+  TError,
+  { id: string; data: UpdateMiscellaneousExpenseDto },
+  TContext
+> => {
+  const mutationKey = ['miscellaneousExpenseControllerUpdate'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof miscellaneousExpenseControllerUpdate>>,
+    { id: string; data: UpdateMiscellaneousExpenseDto }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return miscellaneousExpenseControllerUpdate(id, data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type MiscellaneousExpenseControllerUpdateMutationResult = NonNullable<
+  Awaited<ReturnType<typeof miscellaneousExpenseControllerUpdate>>
+>;
+export type MiscellaneousExpenseControllerUpdateMutationBody = UpdateMiscellaneousExpenseDto;
+export type MiscellaneousExpenseControllerUpdateMutationError = unknown;
+
+/**
+ * @summary required permisson: update_miscellaneous_expense
+ */
+export const useMiscellaneousExpenseControllerUpdate = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof miscellaneousExpenseControllerUpdate>>,
+      TError,
+      { id: string; data: UpdateMiscellaneousExpenseDto },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof miscellaneousExpenseControllerUpdate>>,
+  TError,
+  { id: string; data: UpdateMiscellaneousExpenseDto },
+  TContext
+> => {
+  const mutationOptions = getMiscellaneousExpenseControllerUpdateMutationOptions(options);
+
+  return useMutation(mutationOptions, queryClient);
+};
 /**
  * @summary cancel one miscellaneous-expense
  */

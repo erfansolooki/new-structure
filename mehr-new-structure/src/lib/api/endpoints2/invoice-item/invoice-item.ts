@@ -4,14 +4,12 @@
  * clinic reservation system api
  * OpenAPI spec version: 2.0.0
  */
-import {
-  useMutation
-} from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import type {
   MutationFunction,
   QueryClient,
   UseMutationOptions,
-  UseMutationResult
+  UseMutationResult,
 } from '@tanstack/react-query';
 
 import type {
@@ -21,458 +19,654 @@ import type {
   UpdateAvailableInsuranceSupportDto,
   UpdateInsuranceFranchise,
   UpdatePaymentMethodDto,
-  UpdateUseInsurnaceSupport
+  UpdatePaymentMethodGroupDto,
+  UpdateUseInsurnaceSupport,
 } from '../../models2';
 
 import { apiInstance } from '../../../swaggerConfig/apiInstance';
-
-
-
 
 /**
  * @summary required permisson: update_invoice_item
  */
 export const invoiceItemControllerUpdatePaymentMethod = (
-    id: string,
-    updatePaymentMethodDto: UpdatePaymentMethodDto,
- ) => {
-      
-      
-      return apiInstance<void>(
-      {url: `/api/invoice-items/${id}/payment-method`, method: 'PATCH',
-      headers: {'Content-Type': 'application/json', },
-      data: updatePaymentMethodDto
-    },
-      );
-    }
-  
+  id: string,
+  updatePaymentMethodDto: UpdatePaymentMethodDto
+) => {
+  return apiInstance<void>({
+    url: `/api/invoice-items/${id}/payment-method`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: updatePaymentMethodDto,
+  });
+};
 
+export const getInvoiceItemControllerUpdatePaymentMethodMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>,
+    TError,
+    { id: string; data: UpdatePaymentMethodDto },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>,
+  TError,
+  { id: string; data: UpdatePaymentMethodDto },
+  TContext
+> => {
+  const mutationKey = ['invoiceItemControllerUpdatePaymentMethod'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
 
-export const getInvoiceItemControllerUpdatePaymentMethodMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>, TError,{id: string;data: UpdatePaymentMethodDto}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>, TError,{id: string;data: UpdatePaymentMethodDto}, TContext> => {
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>,
+    { id: string; data: UpdatePaymentMethodDto }
+  > = (props) => {
+    const { id, data } = props ?? {};
 
-const mutationKey = ['invoiceItemControllerUpdatePaymentMethod'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
+    return invoiceItemControllerUpdatePaymentMethod(id, data);
+  };
 
-      
+  return { mutationFn, ...mutationOptions };
+};
 
+export type InvoiceItemControllerUpdatePaymentMethodMutationResult = NonNullable<
+  Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>
+>;
+export type InvoiceItemControllerUpdatePaymentMethodMutationBody = UpdatePaymentMethodDto;
+export type InvoiceItemControllerUpdatePaymentMethodMutationError = unknown;
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>, {id: string;data: UpdatePaymentMethodDto}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  invoiceItemControllerUpdatePaymentMethod(id,data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type InvoiceItemControllerUpdatePaymentMethodMutationResult = NonNullable<Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>>
-    export type InvoiceItemControllerUpdatePaymentMethodMutationBody = UpdatePaymentMethodDto
-    export type InvoiceItemControllerUpdatePaymentMethodMutationError = unknown
-
-    /**
+/**
  * @summary required permisson: update_invoice_item
  */
-export const useInvoiceItemControllerUpdatePaymentMethod = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>, TError,{id: string;data: UpdatePaymentMethodDto}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>,
-        TError,
-        {id: string;data: UpdatePaymentMethodDto},
-        TContext
-      > => {
+export const useInvoiceItemControllerUpdatePaymentMethod = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>,
+      TError,
+      { id: string; data: UpdatePaymentMethodDto },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethod>>,
+  TError,
+  { id: string; data: UpdatePaymentMethodDto },
+  TContext
+> => {
+  const mutationOptions = getInvoiceItemControllerUpdatePaymentMethodMutationOptions(options);
 
-      const mutationOptions = getInvoiceItemControllerUpdatePaymentMethodMutationOptions(options);
+  return useMutation(mutationOptions, queryClient);
+};
+/**
+ * @summary required permisson: update_invoice_item
+ */
+export const invoiceItemControllerUpdatePaymentMethodGroup = (
+  updatePaymentMethodGroupDto: UpdatePaymentMethodGroupDto
+) => {
+  return apiInstance<void>({
+    url: `/api/invoice-items/payment-method/group`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: updatePaymentMethodGroupDto,
+  });
+};
 
-      return useMutation(mutationOptions, queryClient);
-    }
-    /**
+export const getInvoiceItemControllerUpdatePaymentMethodGroupMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethodGroup>>,
+    TError,
+    { data: UpdatePaymentMethodGroupDto },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethodGroup>>,
+  TError,
+  { data: UpdatePaymentMethodGroupDto },
+  TContext
+> => {
+  const mutationKey = ['invoiceItemControllerUpdatePaymentMethodGroup'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethodGroup>>,
+    { data: UpdatePaymentMethodGroupDto }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return invoiceItemControllerUpdatePaymentMethodGroup(data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type InvoiceItemControllerUpdatePaymentMethodGroupMutationResult = NonNullable<
+  Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethodGroup>>
+>;
+export type InvoiceItemControllerUpdatePaymentMethodGroupMutationBody = UpdatePaymentMethodGroupDto;
+export type InvoiceItemControllerUpdatePaymentMethodGroupMutationError = unknown;
+
+/**
+ * @summary required permisson: update_invoice_item
+ */
+export const useInvoiceItemControllerUpdatePaymentMethodGroup = <
+  TError = unknown,
+  TContext = unknown,
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethodGroup>>,
+      TError,
+      { data: UpdatePaymentMethodGroupDto },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof invoiceItemControllerUpdatePaymentMethodGroup>>,
+  TError,
+  { data: UpdatePaymentMethodGroupDto },
+  TContext
+> => {
+  const mutationOptions = getInvoiceItemControllerUpdatePaymentMethodGroupMutationOptions(options);
+
+  return useMutation(mutationOptions, queryClient);
+};
+/**
  * @summary required permisson: update_invoice_item
  */
 export const invoiceItemControllerAttachSpecialDiscount = (
-    attachSpecialDiscount: AttachSpecialDiscount,
- ) => {
-      
-      
-      return apiInstance<void>(
-      {url: `/api/invoice-items/attach-special-discount`, method: 'PUT',
-      headers: {'Content-Type': 'application/json', },
-      data: attachSpecialDiscount
-    },
-      );
-    }
-  
+  attachSpecialDiscount: AttachSpecialDiscount
+) => {
+  return apiInstance<void>({
+    url: `/api/invoice-items/attach-special-discount`,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    data: attachSpecialDiscount,
+  });
+};
 
+export const getInvoiceItemControllerAttachSpecialDiscountMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>,
+    TError,
+    { data: AttachSpecialDiscount },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>,
+  TError,
+  { data: AttachSpecialDiscount },
+  TContext
+> => {
+  const mutationKey = ['invoiceItemControllerAttachSpecialDiscount'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
 
-export const getInvoiceItemControllerAttachSpecialDiscountMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>, TError,{data: AttachSpecialDiscount}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>, TError,{data: AttachSpecialDiscount}, TContext> => {
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>,
+    { data: AttachSpecialDiscount }
+  > = (props) => {
+    const { data } = props ?? {};
 
-const mutationKey = ['invoiceItemControllerAttachSpecialDiscount'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
+    return invoiceItemControllerAttachSpecialDiscount(data);
+  };
 
-      
+  return { mutationFn, ...mutationOptions };
+};
 
+export type InvoiceItemControllerAttachSpecialDiscountMutationResult = NonNullable<
+  Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>
+>;
+export type InvoiceItemControllerAttachSpecialDiscountMutationBody = AttachSpecialDiscount;
+export type InvoiceItemControllerAttachSpecialDiscountMutationError = unknown;
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>, {data: AttachSpecialDiscount}> = (props) => {
-          const {data} = props ?? {};
-
-          return  invoiceItemControllerAttachSpecialDiscount(data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type InvoiceItemControllerAttachSpecialDiscountMutationResult = NonNullable<Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>>
-    export type InvoiceItemControllerAttachSpecialDiscountMutationBody = AttachSpecialDiscount
-    export type InvoiceItemControllerAttachSpecialDiscountMutationError = unknown
-
-    /**
+/**
  * @summary required permisson: update_invoice_item
  */
-export const useInvoiceItemControllerAttachSpecialDiscount = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>, TError,{data: AttachSpecialDiscount}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>,
-        TError,
-        {data: AttachSpecialDiscount},
-        TContext
-      > => {
+export const useInvoiceItemControllerAttachSpecialDiscount = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>,
+      TError,
+      { data: AttachSpecialDiscount },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof invoiceItemControllerAttachSpecialDiscount>>,
+  TError,
+  { data: AttachSpecialDiscount },
+  TContext
+> => {
+  const mutationOptions = getInvoiceItemControllerAttachSpecialDiscountMutationOptions(options);
 
-      const mutationOptions = getInvoiceItemControllerAttachSpecialDiscountMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    /**
+  return useMutation(mutationOptions, queryClient);
+};
+/**
  * @summary required permisson: update_invoice_item
  */
 export const invoiceItemControllerRemoveSpecialDiscount = (
-    attachSpecialDiscount: AttachSpecialDiscount,
- ) => {
-      
-      
-      return apiInstance<void>(
-      {url: `/api/invoice-items/remove-special-discount`, method: 'PUT',
-      headers: {'Content-Type': 'application/json', },
-      data: attachSpecialDiscount
-    },
-      );
-    }
-  
+  attachSpecialDiscount: AttachSpecialDiscount
+) => {
+  return apiInstance<void>({
+    url: `/api/invoice-items/remove-special-discount`,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    data: attachSpecialDiscount,
+  });
+};
 
+export const getInvoiceItemControllerRemoveSpecialDiscountMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>,
+    TError,
+    { data: AttachSpecialDiscount },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>,
+  TError,
+  { data: AttachSpecialDiscount },
+  TContext
+> => {
+  const mutationKey = ['invoiceItemControllerRemoveSpecialDiscount'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
 
-export const getInvoiceItemControllerRemoveSpecialDiscountMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>, TError,{data: AttachSpecialDiscount}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>, TError,{data: AttachSpecialDiscount}, TContext> => {
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>,
+    { data: AttachSpecialDiscount }
+  > = (props) => {
+    const { data } = props ?? {};
 
-const mutationKey = ['invoiceItemControllerRemoveSpecialDiscount'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
+    return invoiceItemControllerRemoveSpecialDiscount(data);
+  };
 
-      
+  return { mutationFn, ...mutationOptions };
+};
 
+export type InvoiceItemControllerRemoveSpecialDiscountMutationResult = NonNullable<
+  Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>
+>;
+export type InvoiceItemControllerRemoveSpecialDiscountMutationBody = AttachSpecialDiscount;
+export type InvoiceItemControllerRemoveSpecialDiscountMutationError = unknown;
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>, {data: AttachSpecialDiscount}> = (props) => {
-          const {data} = props ?? {};
-
-          return  invoiceItemControllerRemoveSpecialDiscount(data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type InvoiceItemControllerRemoveSpecialDiscountMutationResult = NonNullable<Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>>
-    export type InvoiceItemControllerRemoveSpecialDiscountMutationBody = AttachSpecialDiscount
-    export type InvoiceItemControllerRemoveSpecialDiscountMutationError = unknown
-
-    /**
+/**
  * @summary required permisson: update_invoice_item
  */
-export const useInvoiceItemControllerRemoveSpecialDiscount = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>, TError,{data: AttachSpecialDiscount}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>,
-        TError,
-        {data: AttachSpecialDiscount},
-        TContext
-      > => {
+export const useInvoiceItemControllerRemoveSpecialDiscount = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>,
+      TError,
+      { data: AttachSpecialDiscount },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof invoiceItemControllerRemoveSpecialDiscount>>,
+  TError,
+  { data: AttachSpecialDiscount },
+  TContext
+> => {
+  const mutationOptions = getInvoiceItemControllerRemoveSpecialDiscountMutationOptions(options);
 
-      const mutationOptions = getInvoiceItemControllerRemoveSpecialDiscountMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    /**
+  return useMutation(mutationOptions, queryClient);
+};
+/**
  * @summary required permisson: update_invoice_item
  */
 export const invoiceItemControllerEnableInsuranceSupport = (
-    id: string,
-    updateUseInsurnaceSupport: UpdateUseInsurnaceSupport,
- ) => {
-      
-      
-      return apiInstance<InvoiceItem>(
-      {url: `/api/invoice-items/${id}/use-insurance`, method: 'PATCH',
-      headers: {'Content-Type': 'application/json', },
-      data: updateUseInsurnaceSupport
-    },
-      );
-    }
-  
+  id: string,
+  updateUseInsurnaceSupport: UpdateUseInsurnaceSupport
+) => {
+  return apiInstance<InvoiceItem>({
+    url: `/api/invoice-items/${id}/use-insurance`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: updateUseInsurnaceSupport,
+  });
+};
 
+export const getInvoiceItemControllerEnableInsuranceSupportMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>,
+    TError,
+    { id: string; data: UpdateUseInsurnaceSupport },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>,
+  TError,
+  { id: string; data: UpdateUseInsurnaceSupport },
+  TContext
+> => {
+  const mutationKey = ['invoiceItemControllerEnableInsuranceSupport'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
 
-export const getInvoiceItemControllerEnableInsuranceSupportMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>, TError,{id: string;data: UpdateUseInsurnaceSupport}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>, TError,{id: string;data: UpdateUseInsurnaceSupport}, TContext> => {
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>,
+    { id: string; data: UpdateUseInsurnaceSupport }
+  > = (props) => {
+    const { id, data } = props ?? {};
 
-const mutationKey = ['invoiceItemControllerEnableInsuranceSupport'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
+    return invoiceItemControllerEnableInsuranceSupport(id, data);
+  };
 
-      
+  return { mutationFn, ...mutationOptions };
+};
 
+export type InvoiceItemControllerEnableInsuranceSupportMutationResult = NonNullable<
+  Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>
+>;
+export type InvoiceItemControllerEnableInsuranceSupportMutationBody = UpdateUseInsurnaceSupport;
+export type InvoiceItemControllerEnableInsuranceSupportMutationError = unknown;
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>, {id: string;data: UpdateUseInsurnaceSupport}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  invoiceItemControllerEnableInsuranceSupport(id,data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type InvoiceItemControllerEnableInsuranceSupportMutationResult = NonNullable<Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>>
-    export type InvoiceItemControllerEnableInsuranceSupportMutationBody = UpdateUseInsurnaceSupport
-    export type InvoiceItemControllerEnableInsuranceSupportMutationError = unknown
-
-    /**
+/**
  * @summary required permisson: update_invoice_item
  */
-export const useInvoiceItemControllerEnableInsuranceSupport = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>, TError,{id: string;data: UpdateUseInsurnaceSupport}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>,
-        TError,
-        {id: string;data: UpdateUseInsurnaceSupport},
-        TContext
-      > => {
+export const useInvoiceItemControllerEnableInsuranceSupport = <
+  TError = unknown,
+  TContext = unknown,
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>,
+      TError,
+      { id: string; data: UpdateUseInsurnaceSupport },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof invoiceItemControllerEnableInsuranceSupport>>,
+  TError,
+  { id: string; data: UpdateUseInsurnaceSupport },
+  TContext
+> => {
+  const mutationOptions = getInvoiceItemControllerEnableInsuranceSupportMutationOptions(options);
 
-      const mutationOptions = getInvoiceItemControllerEnableInsuranceSupportMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    /**
+  return useMutation(mutationOptions, queryClient);
+};
+/**
  * @summary required permisson: update_invoice_item
  */
 export const invoiceItemControllerSetInsuranceFranchise = (
-    id: string,
-    updateInsuranceFranchise: UpdateInsuranceFranchise,
- ) => {
-      
-      
-      return apiInstance<InvoiceItem>(
-      {url: `/api/invoice-items/${id}/insurance-franchise`, method: 'PATCH',
-      headers: {'Content-Type': 'application/json', },
-      data: updateInsuranceFranchise
-    },
-      );
-    }
-  
+  id: string,
+  updateInsuranceFranchise: UpdateInsuranceFranchise
+) => {
+  return apiInstance<InvoiceItem>({
+    url: `/api/invoice-items/${id}/insurance-franchise`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: updateInsuranceFranchise,
+  });
+};
 
+export const getInvoiceItemControllerSetInsuranceFranchiseMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>,
+    TError,
+    { id: string; data: UpdateInsuranceFranchise },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>,
+  TError,
+  { id: string; data: UpdateInsuranceFranchise },
+  TContext
+> => {
+  const mutationKey = ['invoiceItemControllerSetInsuranceFranchise'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
 
-export const getInvoiceItemControllerSetInsuranceFranchiseMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>, TError,{id: string;data: UpdateInsuranceFranchise}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>, TError,{id: string;data: UpdateInsuranceFranchise}, TContext> => {
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>,
+    { id: string; data: UpdateInsuranceFranchise }
+  > = (props) => {
+    const { id, data } = props ?? {};
 
-const mutationKey = ['invoiceItemControllerSetInsuranceFranchise'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
+    return invoiceItemControllerSetInsuranceFranchise(id, data);
+  };
 
-      
+  return { mutationFn, ...mutationOptions };
+};
 
+export type InvoiceItemControllerSetInsuranceFranchiseMutationResult = NonNullable<
+  Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>
+>;
+export type InvoiceItemControllerSetInsuranceFranchiseMutationBody = UpdateInsuranceFranchise;
+export type InvoiceItemControllerSetInsuranceFranchiseMutationError = unknown;
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>, {id: string;data: UpdateInsuranceFranchise}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  invoiceItemControllerSetInsuranceFranchise(id,data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type InvoiceItemControllerSetInsuranceFranchiseMutationResult = NonNullable<Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>>
-    export type InvoiceItemControllerSetInsuranceFranchiseMutationBody = UpdateInsuranceFranchise
-    export type InvoiceItemControllerSetInsuranceFranchiseMutationError = unknown
-
-    /**
+/**
  * @summary required permisson: update_invoice_item
  */
-export const useInvoiceItemControllerSetInsuranceFranchise = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>, TError,{id: string;data: UpdateInsuranceFranchise}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>,
-        TError,
-        {id: string;data: UpdateInsuranceFranchise},
-        TContext
-      > => {
+export const useInvoiceItemControllerSetInsuranceFranchise = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>,
+      TError,
+      { id: string; data: UpdateInsuranceFranchise },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof invoiceItemControllerSetInsuranceFranchise>>,
+  TError,
+  { id: string; data: UpdateInsuranceFranchise },
+  TContext
+> => {
+  const mutationOptions = getInvoiceItemControllerSetInsuranceFranchiseMutationOptions(options);
 
-      const mutationOptions = getInvoiceItemControllerSetInsuranceFranchiseMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    /**
+  return useMutation(mutationOptions, queryClient);
+};
+/**
  * @summary required permisson: update_invoice_item
  */
 export const invoiceItemControllerSetAvailableInsuranceSupport = (
-    id: string,
-    updateAvailableInsuranceSupportDto: UpdateAvailableInsuranceSupportDto,
- ) => {
-      
-      
-      return apiInstance<InvoiceItem>(
-      {url: `/api/invoice-items/${id}/insurance-available-support`, method: 'PATCH',
-      headers: {'Content-Type': 'application/json', },
-      data: updateAvailableInsuranceSupportDto
-    },
-      );
-    }
-  
+  id: string,
+  updateAvailableInsuranceSupportDto: UpdateAvailableInsuranceSupportDto
+) => {
+  return apiInstance<InvoiceItem>({
+    url: `/api/invoice-items/${id}/insurance-available-support`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: updateAvailableInsuranceSupportDto,
+  });
+};
 
+export const getInvoiceItemControllerSetAvailableInsuranceSupportMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>,
+    TError,
+    { id: string; data: UpdateAvailableInsuranceSupportDto },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>,
+  TError,
+  { id: string; data: UpdateAvailableInsuranceSupportDto },
+  TContext
+> => {
+  const mutationKey = ['invoiceItemControllerSetAvailableInsuranceSupport'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
 
-export const getInvoiceItemControllerSetAvailableInsuranceSupportMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>, TError,{id: string;data: UpdateAvailableInsuranceSupportDto}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>, TError,{id: string;data: UpdateAvailableInsuranceSupportDto}, TContext> => {
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>,
+    { id: string; data: UpdateAvailableInsuranceSupportDto }
+  > = (props) => {
+    const { id, data } = props ?? {};
 
-const mutationKey = ['invoiceItemControllerSetAvailableInsuranceSupport'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
+    return invoiceItemControllerSetAvailableInsuranceSupport(id, data);
+  };
 
-      
+  return { mutationFn, ...mutationOptions };
+};
 
+export type InvoiceItemControllerSetAvailableInsuranceSupportMutationResult = NonNullable<
+  Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>
+>;
+export type InvoiceItemControllerSetAvailableInsuranceSupportMutationBody =
+  UpdateAvailableInsuranceSupportDto;
+export type InvoiceItemControllerSetAvailableInsuranceSupportMutationError = unknown;
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>, {id: string;data: UpdateAvailableInsuranceSupportDto}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  invoiceItemControllerSetAvailableInsuranceSupport(id,data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type InvoiceItemControllerSetAvailableInsuranceSupportMutationResult = NonNullable<Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>>
-    export type InvoiceItemControllerSetAvailableInsuranceSupportMutationBody = UpdateAvailableInsuranceSupportDto
-    export type InvoiceItemControllerSetAvailableInsuranceSupportMutationError = unknown
-
-    /**
+/**
  * @summary required permisson: update_invoice_item
  */
-export const useInvoiceItemControllerSetAvailableInsuranceSupport = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>, TError,{id: string;data: UpdateAvailableInsuranceSupportDto}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>,
-        TError,
-        {id: string;data: UpdateAvailableInsuranceSupportDto},
-        TContext
-      > => {
+export const useInvoiceItemControllerSetAvailableInsuranceSupport = <
+  TError = unknown,
+  TContext = unknown,
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>,
+      TError,
+      { id: string; data: UpdateAvailableInsuranceSupportDto },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof invoiceItemControllerSetAvailableInsuranceSupport>>,
+  TError,
+  { id: string; data: UpdateAvailableInsuranceSupportDto },
+  TContext
+> => {
+  const mutationOptions =
+    getInvoiceItemControllerSetAvailableInsuranceSupportMutationOptions(options);
 
-      const mutationOptions = getInvoiceItemControllerSetAvailableInsuranceSupportMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    /**
+  return useMutation(mutationOptions, queryClient);
+};
+/**
  * @summary required permisson: update_invoice_item
  */
 export const invoiceItemControllerApplyFranchiseAndSupportLimit = (
-    id: string,
-    applyFranchiseAndLimitOnInvoiceItem: ApplyFranchiseAndLimitOnInvoiceItem,
- ) => {
-      
-      
-      return apiInstance<InvoiceItem>(
-      {url: `/api/invoice-items/${id}/apply-franchise-and-support-limit`, method: 'PUT',
-      headers: {'Content-Type': 'application/json', },
-      data: applyFranchiseAndLimitOnInvoiceItem
-    },
-      );
-    }
-  
+  id: string,
+  applyFranchiseAndLimitOnInvoiceItem: ApplyFranchiseAndLimitOnInvoiceItem
+) => {
+  return apiInstance<InvoiceItem>({
+    url: `/api/invoice-items/${id}/apply-franchise-and-support-limit`,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    data: applyFranchiseAndLimitOnInvoiceItem,
+  });
+};
 
+export const getInvoiceItemControllerApplyFranchiseAndSupportLimitMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>,
+    TError,
+    { id: string; data: ApplyFranchiseAndLimitOnInvoiceItem },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>,
+  TError,
+  { id: string; data: ApplyFranchiseAndLimitOnInvoiceItem },
+  TContext
+> => {
+  const mutationKey = ['invoiceItemControllerApplyFranchiseAndSupportLimit'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
 
-export const getInvoiceItemControllerApplyFranchiseAndSupportLimitMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>, TError,{id: string;data: ApplyFranchiseAndLimitOnInvoiceItem}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>, TError,{id: string;data: ApplyFranchiseAndLimitOnInvoiceItem}, TContext> => {
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>,
+    { id: string; data: ApplyFranchiseAndLimitOnInvoiceItem }
+  > = (props) => {
+    const { id, data } = props ?? {};
 
-const mutationKey = ['invoiceItemControllerApplyFranchiseAndSupportLimit'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
+    return invoiceItemControllerApplyFranchiseAndSupportLimit(id, data);
+  };
 
-      
+  return { mutationFn, ...mutationOptions };
+};
 
+export type InvoiceItemControllerApplyFranchiseAndSupportLimitMutationResult = NonNullable<
+  Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>
+>;
+export type InvoiceItemControllerApplyFranchiseAndSupportLimitMutationBody =
+  ApplyFranchiseAndLimitOnInvoiceItem;
+export type InvoiceItemControllerApplyFranchiseAndSupportLimitMutationError = unknown;
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>, {id: string;data: ApplyFranchiseAndLimitOnInvoiceItem}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  invoiceItemControllerApplyFranchiseAndSupportLimit(id,data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type InvoiceItemControllerApplyFranchiseAndSupportLimitMutationResult = NonNullable<Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>>
-    export type InvoiceItemControllerApplyFranchiseAndSupportLimitMutationBody = ApplyFranchiseAndLimitOnInvoiceItem
-    export type InvoiceItemControllerApplyFranchiseAndSupportLimitMutationError = unknown
-
-    /**
+/**
  * @summary required permisson: update_invoice_item
  */
-export const useInvoiceItemControllerApplyFranchiseAndSupportLimit = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>, TError,{id: string;data: ApplyFranchiseAndLimitOnInvoiceItem}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>,
-        TError,
-        {id: string;data: ApplyFranchiseAndLimitOnInvoiceItem},
-        TContext
-      > => {
+export const useInvoiceItemControllerApplyFranchiseAndSupportLimit = <
+  TError = unknown,
+  TContext = unknown,
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>,
+      TError,
+      { id: string; data: ApplyFranchiseAndLimitOnInvoiceItem },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof invoiceItemControllerApplyFranchiseAndSupportLimit>>,
+  TError,
+  { id: string; data: ApplyFranchiseAndLimitOnInvoiceItem },
+  TContext
+> => {
+  const mutationOptions =
+    getInvoiceItemControllerApplyFranchiseAndSupportLimitMutationOptions(options);
 
-      const mutationOptions = getInvoiceItemControllerApplyFranchiseAndSupportLimitMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    
+  return useMutation(mutationOptions, queryClient);
+};
