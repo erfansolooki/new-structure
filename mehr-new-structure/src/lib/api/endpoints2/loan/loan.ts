@@ -31,6 +31,7 @@ import type {
   RequestLoanByBankRepresentDto,
   RequestLoanDto,
   UpdateLoanByAdminDto,
+  UpdateLoanPaidAtDto,
   UpdateLoanRequest,
   Wallet,
 } from '../../models2';
@@ -385,6 +386,85 @@ export function useLoanControllerFindOneLoanByIdAdmin<
   return query;
 }
 
+/**
+ * @summary required permisson: update_loan
+ */
+export const loanControllerUpdatePaidAt = (
+  id: string,
+  updateLoanPaidAtDto: UpdateLoanPaidAtDto
+) => {
+  return apiInstance<Loan>({
+    url: `/api/loan/${id}/paid-at/admin`,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    data: updateLoanPaidAtDto,
+  });
+};
+
+export const getLoanControllerUpdatePaidAtMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof loanControllerUpdatePaidAt>>,
+    TError,
+    { id: string; data: UpdateLoanPaidAtDto },
+    TContext
+  >;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof loanControllerUpdatePaidAt>>,
+  TError,
+  { id: string; data: UpdateLoanPaidAtDto },
+  TContext
+> => {
+  const mutationKey = ['loanControllerUpdatePaidAt'];
+  const { mutation: mutationOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey } };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof loanControllerUpdatePaidAt>>,
+    { id: string; data: UpdateLoanPaidAtDto }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return loanControllerUpdatePaidAt(id, data);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type LoanControllerUpdatePaidAtMutationResult = NonNullable<
+  Awaited<ReturnType<typeof loanControllerUpdatePaidAt>>
+>;
+export type LoanControllerUpdatePaidAtMutationBody = UpdateLoanPaidAtDto;
+export type LoanControllerUpdatePaidAtMutationError = unknown;
+
+/**
+ * @summary required permisson: update_loan
+ */
+export const useLoanControllerUpdatePaidAt = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof loanControllerUpdatePaidAt>>,
+      TError,
+      { id: string; data: UpdateLoanPaidAtDto },
+      TContext
+    >;
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof loanControllerUpdatePaidAt>>,
+  TError,
+  { id: string; data: UpdateLoanPaidAtDto },
+  TContext
+> => {
+  const mutationOptions = getLoanControllerUpdatePaidAtMutationOptions(options);
+
+  return useMutation(mutationOptions, queryClient);
+};
 export const loanControllerUpdate = (id: string, updateLoanRequest: UpdateLoanRequest) => {
   return apiInstance<Loan>({
     url: `/api/loan/${id}`,
